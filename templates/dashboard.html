@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>eCFR Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: sans-serif; background: #f0f2f5; padding: 2rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 5px #ccc; }
+    th, td { padding: 1rem; border-bottom: 1px solid #eee; text-align: left; }
+    th { background: #007acc; color: white; }
+  </style>
+</head>
+<body>
+  <h1>📘 eCFR Dashboard</h1>
+
+  <h2>📈 Word Count Trend</h2>
+  <canvas id="wordCountChart" width="800" height="400"></canvas>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Agency</th>
+        <th>Word Count</th>
+        <th>Checksum</th>
+        <th>Regulatory Density</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for agency in agencies %}
+      <tr>
+        <td>{{ agency.name }}</td>
+        <td>{{ agency.word_count }}</td>
+        <td>{{ agency.checksum }}</td>
+        <td>{{ agency.density }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script>
+    async function loadChart() {
+      const res = await fetch("/api/history/");
+      const data = await res.json();
+
+      const labels = [];
+      const datasets = [];
+
+      for (const agency in data) {
+        const agencyData = data[agency];
+        const wordCounts = [];
+        const dates = [];
+
+        agencyData.forEach(entry => {
+          wordCounts.push(entry.word_count);
+          dates.push(entry.date);
+        });
+
+        if (labels.length === 0) {
+          labels.push(...dates);
+        }
+
+        datasets.push({
+          label: agency,
+          data: wordCounts,
+          borderColor: `hsl(${Math.random() * 360}, 70%, 50%)`,
+          fill: false,
+          tension: 0.2
+        });
+      }
+
+      new Chart(document.getElementById("wordCountChart"), {
+        type: "line",
+        data: {
+          labels: labels,
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: "bottom" },
+            title: {
+              display: true,
+              text: "eCFR Word Count Over Time"
+            }
+          }
+        }
+      });
+    }
+
+    loadChart();
+  </script>
+</body>
+</html>

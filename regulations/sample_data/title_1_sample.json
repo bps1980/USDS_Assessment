@@ -1,0 +1,28 @@
+{
+  "title": {
+    "title": "1",
+    "name": "General Provisions",
+    "children": [
+      {
+        "identifier": "Chapter I",
+        "children": [
+          {
+            "identifier": "Part 1",
+            "children": [
+              {
+                "identifier": "\u00a7 1.1",
+                "heading": "Definitions",
+                "text": "This section defines the terminology used in Title 1."
+              },
+              {
+                "identifier": "\u00a7 1.2",
+                "heading": "Application",
+                "text": "This section explains where and how the provisions apply."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
